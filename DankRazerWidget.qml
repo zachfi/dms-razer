@@ -5,6 +5,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginComponent {
     id: root
@@ -366,7 +367,7 @@ PluginComponent {
         Row {
             spacing: Theme.spacingS
 
-            DankIcon {
+            DIcon {
                 name: root.deviceType === "mouse" ? "mouse" : root.deviceType === "headset" ? "headset" : "keyboard"
                 size: Theme.fontSizeMedium
                 color: Theme.surfaceText
@@ -386,7 +387,7 @@ PluginComponent {
         Column {
             spacing: Theme.spacingXS
 
-            DankIcon {
+            DIcon {
                 name: "keyboard"
                 size: Theme.fontSizeSmall
                 color: Theme.surfaceText
@@ -448,7 +449,7 @@ PluginComponent {
                         width: parent.width
                         spacing: Theme.spacingS
 
-                        DankIcon {
+                        DIcon {
                             name: root.deviceType === "mouse" ? "mouse" : root.deviceType === "headset" ? "headset" : "keyboard"
                             size: Theme.fontSizeLarge
                             color: Theme.primary
@@ -479,7 +480,7 @@ PluginComponent {
                         width: parent.width
                         spacing: Theme.spacingS
 
-                        DankIcon {
+                        DIcon {
                             name: root.isCharging ? "battery_charging_full" : root.battery > 50 ? "battery_full" : root.battery > 20 ? "battery_3_bar" : "battery_alert"
                             size: Theme.fontSizeMedium
                             color: root.battery <= 20 ? Theme.error : Theme.surfaceText
@@ -513,7 +514,7 @@ PluginComponent {
                                     anchors.centerIn: parent
                                     spacing: Theme.spacingXS
 
-                                    DankIcon {
+                                    DIcon {
                                         name: modelData.type === "mouse" ? "mouse" : modelData.type === "headset" ? "headset" : "keyboard"
                                         size: 14
                                         color: root.selectedDevice === index ? Theme.onPrimary : Theme.surfaceText
@@ -542,7 +543,7 @@ PluginComponent {
                     }
 
                     // Sync all toggle
-                    DankToggle {
+                    DToggle {
                         visible: root.deviceCount > 1
                         width: parent.width
                         text: "Sync All Devices"
@@ -585,7 +586,7 @@ PluginComponent {
                                 }
                             }
 
-                            DankSlider {
+                            DSlider {
                                 id: brightnessSlider
                                 width: parent.width
                                 minimum: 0
@@ -643,7 +644,7 @@ PluginComponent {
                                         color: dpiMinusArea.containsMouse ? Theme.primary : Theme.surfaceVariant
                                         anchors.verticalCenter: parent.verticalCenter
 
-                                        DankIcon {
+                                        DIcon {
                                             anchors.centerIn: parent
                                             name: "remove"
                                             size: 14
@@ -679,7 +680,7 @@ PluginComponent {
                                         color: dpiPlusArea.containsMouse ? Theme.primary : Theme.surfaceVariant
                                         anchors.verticalCenter: parent.verticalCenter
 
-                                        DankIcon {
+                                        DIcon {
                                             anchors.centerIn: parent
                                             name: "add"
                                             size: 14
@@ -703,7 +704,7 @@ PluginComponent {
                                 }
                             }
 
-                            DankSlider {
+                            DSlider {
                                 id: dpiSlider
                                 width: parent.width
                                 minimum: 0
@@ -807,7 +808,7 @@ PluginComponent {
                                             anchors.centerIn: parent
                                             spacing: 2
 
-                                            DankIcon {
+                                            DIcon {
                                                 name: modelData.icon
                                                 size: Theme.fontSizeMedium
                                                 color: effectMouse.containsMouse ? Theme.onPrimary : Theme.surfaceText
